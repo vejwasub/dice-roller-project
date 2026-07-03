@@ -47,14 +47,14 @@ def roll_custom():
 # --- Shut the Box ---
 @app.route("/start_shutbox", methods=["POST"])
 def start_shutbox():
-    tiles = list(range(1, 13))
+    tiles = list(range(1, 25))
     save_game(tiles)
     return jsonify({"tiles": tiles})
 
 @app.route("/roll_shutbox", methods=["POST"])
 def roll_shutbox():
     tiles = load_game()
-    roll = roll_multiple_dice(2, 6)
+    roll = roll_multiple_dice(2, 12)
     roll_sum = sum(roll)
     possible = is_move_possible(tiles, roll_sum)
     return jsonify({"roll": roll, "sum": roll_sum, "possible": possible, "tiles": tiles})
